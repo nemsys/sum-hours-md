@@ -11,18 +11,22 @@
   "categories": [
     "Other"
   ],
-  "activationEvents": [],
+  "activationEvents": [
+    "onLanguage:markdown",
+    "onCommand:sum-hours-md.showTotalHours",
+    "onFileSystem:markdown"
+  ],
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
       {
-        "command": "extension.sumHours",
-        "title": "Sum Hours in Markdown"
+        "command": "sum-hours-md.showTotalHours",
+        "title": "Show Total Hours in Markdown"
       }
     ],
     "keybindings": [
       {
-        "command": "extension.sumHours",
+        "command": "sum-hours-md.showTotalHours",
         "key": "ctrl+alt+h",
         "when": "editorLangId == markdown"
       }
