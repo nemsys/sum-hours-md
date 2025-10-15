@@ -1,12 +1,8 @@
 import * as vscode from 'vscode';
 
 let statusBarItem: vscode.StatusBarItem;
-let outputChannel: vscode.OutputChannel;
 
 export function activate(context: vscode.ExtensionContext) {
-  outputChannel = vscode.window.createOutputChannel('Sum Hours MD');
-  context.subscriptions.push(outputChannel);
-
   statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 100);
   context.subscriptions.push(statusBarItem);
 
@@ -16,19 +12,14 @@ export function activate(context: vscode.ExtensionContext) {
       const totalHours = calculateTotalHours(editor.document.getText());
       statusBarItem.text = `Total Hours: ${totalHours}`;
       statusBarItem.show();
-      outputChannel.appendLine(`Command triggered: Total Hours: ${totalHours}`);
-      outputChannel.show(true);
-      vscode.window.showInformationMessage(`Total Hours: ${totalHours}`); // <-- show popup
+      vscode.window.showInformationMessage(`Total Hours: ${totalHours}`);
     } else {
-      outputChannel.appendLine('Command triggered: Not a markdown file');
-      outputChannel.show(true);
-      vscode.window.showInformationMessage('Not a markdown file'); // <-- show popup
+      vscode.window.showInformationMessage('Not a markdown file');
     }
   });
   context.subscriptions.push(disposable);
 
   vscode.workspace.onDidSaveTextDocument(async (document) => {
-    outputChannel.appendLine(`File saved: ${document.fileName}, languageId: ${document.languageId}`);
     if (isMarkdownDocument(document)) {
       try {
         // Always read from disk after save
@@ -36,15 +27,10 @@ export function activate(context: vscode.ExtensionContext) {
         const totalHours = calculateTotalHours(diskDoc.getText());
         statusBarItem.text = `Total Hours: ${totalHours}`;
         statusBarItem.show();
-        outputChannel.appendLine(`Markdown saved: Total Hours: ${totalHours}`);
-        outputChannel.show(true);
+        vscode.window.showInformationMessage(`Total Hours: ${totalHours}`);
       } catch (err) {
-        outputChannel.appendLine(`Error reading file after save: ${err}`);
-        outputChannel.show(true);
+        console.error(`Sum Hours MD Error: Could not read file after save: ${err}`);
       }
-    } else {
-      outputChannel.appendLine('Saved file is not markdown.');
-      outputChannel.show(true);
     }
   });
 
@@ -54,8 +40,6 @@ export function activate(context: vscode.ExtensionContext) {
       const totalHours = calculateTotalHours(document.getText());
       statusBarItem.text = `Total Hours: ${totalHours}`;
       statusBarItem.show();
-      outputChannel.appendLine(`Markdown opened: Total Hours: ${totalHours}`);
-      outputChannel.show(true);
     }
   });
 
